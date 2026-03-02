@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mats Collection - Rojas Enterprises</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #e74c3c;
+      --accent-color: #f39c12;
+      --light-bg: #f8f9fa;
+      --dark-text: #2c3e50;
+      --light-text: #7f8c8d;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--dark-text);
+      line-height: 1.6;
+    }
+    
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px 0;
+      transition: all 0.3s ease;
+    }
+    
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      color: var(--dark-text) !important;
+      margin: 0 10px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .navbar-nav .nav-link:hover {
+      color: var(--secondary-color) !important;
+    }
+    
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--secondary-color);
+      transition: width 0.3s ease;
+    }
+    
+    .navbar-nav .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .navbar-nav .nav-link.active {
+      color: var(--secondary-color) !important;
+    }
+    
+    .navbar-nav .nav-link.active::after {
+      width: 100%;
+    }
+    
+    /* Page Header */
+    .page-header {
+      background-image: linear-gradient(rgba(44, 62, 80, 0.6), rgba(74, 100, 145, 0.6)), url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      color: rgb(236, 229, 229);
+      padding: 120px 0 70px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .page-header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .breadcrumb {
+      background: transparent;
+      justify-content: center;
+    }
+    
+    .breadcrumb-item a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+    }
+    
+    .breadcrumb-item.active {
+      color: white;
+    }
+    
+    /* Mat Categories */
+    .mat-categories {
+      padding: 30px 0;
+      background-color: var(--light-bg);
+    }
+    
+    .mat-btn {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-weight: 600;
+      color: var(--dark-text);
+      transition: all 0.3s ease;
+      margin: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .mat-btn i {
+      margin-right: 8px;
+      font-size: 1.2rem;
+    }
+    
+    .mat-btn:hover, .mat-btn.active {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .mat-btn.yoga.active {
+      background-color: #3498db;
+      border-color: #3498db;
+    }
+    
+    .mat-btn.floor.active {
+      background-color: #db260a;
+      border-color: #e74c3c;
+    }
+    
+    .mat-btn.bath.active {
+      background-color: #f39c12;
+      border-color: #f39c12;
+    }
+    
+    /* Products Section */
+    .products-section {
+      padding: 80px 0;
+      background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+    
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 70px;
+      height: 3px;
+      background-color: var(--secondary-color);
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    /* Filter Section */
+    .filter-section {
+      background-color: var(--light-bg);
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .filter-title {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+    
+    .filter-group {
+      margin-bottom: 25px;
+    }
+    
+    .filter-group h5 {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      color: var(--dark-text);
+    }
+    
+    .form-check {
+      margin-bottom: 10px;
+    }
+    
+    .form-check-label {
+      color: var(--light-text);
+      cursor: pointer;
+    }
+    
+    .price-range {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .price-input {
+      width: 100px;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    /* Product Cards */
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+      height: 100%;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 10;
+    }
+    
+    .product-img {
+      height: 250px;
+      background-color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .product-img img {
+      transform: scale(1.05);
+    }
+    
+    .product-content {
+      padding: 20px;
+    }
+    
+    .product-category {
+      color: var(--light-text);
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+    
+    .product-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+    
+    .product-price {
+      font-weight: 700;
+      color: var(--secondary-color);
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    
+    .product-rating {
+      color: var(--accent-color);
+      margin-bottom: 15px;
+    }
+    
+    .product-actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn-add-to-cart {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: 600;
+      flex: 1;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-add-to-cart:hover {
+      background-color: var(--secondary-color);
+    }
+    
+    .btn-wishlist {
+      background-color: transparent;
+      border: 1px solid #ddd;
+      color: var(--light-text);
+      width: 45px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-wishlist:hover {
+      border-color: var(--secondary-color);
+      color: var(--secondary-color);
+    }
+    
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                  url('https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c2hvZXN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .newsletter h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    
+    .newsletter p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    
+    .newsletter-form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .newsletter-input {
+      padding: 15px 20px;
+      border-radius: 30px 0 0 30px;
+      border: none;
+      width: 70%;
+    }
+    
+    .newsletter-btn {
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 0 30px 30px 0;
+      font-weight: 600;
+      width: 30%;
+      transition: all 0.3s ease;
+    }
+    
+    .newsletter-btn:hover {
+      background-color: #c0392b;
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--primary-color);
+      color: white;
+      padding: 80px 0 20px;
+      position: relative;
+    }
+    
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-secondary);
+    }
+    
+    .footer h5 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+      color: white;
+    }
+    
+    .footer h5::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 3px;
+      background: var(--accent-color);
+      bottom: 0;
+      left: 0;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #a0a0a0;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 10px;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 25px;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+    }
+    
+    .social-icons a:hover {
+      background: var(--accent-color);
+      transform: translateY(-5px) rotate(360deg);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 50px;
+      margin-top: 50px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #a0a0a0;
+      font-size: 1rem;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      .hero-buttons .btn {
+        display: block;
+        width: 90%;
+        margin: 15px auto;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+      }
+      
+      .newsletter-input, .newsletter-btn {
+        width: 100%;
+        border-radius: 50px;
+        margin-bottom: 15px;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+      
+      .login-btn {
+        margin-top: 10px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-crown me-2"></i>Rojas Enterprises
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#navbarNav" aria-controls="navbarNav" 
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="shoes.html">Footwear</a></li>
+          <li class="nav-item"><a class="nav-link" href="clothes.html">Clothes</a></li>
+          <li class="nav-item"><a class="nav-link active" href="mat.html">Mats</a></li>
+          <li class="nav-item"><a class="nav-link" href="Electrical.html">Electrical</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="cart.html">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="badge bg-secondary"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Rojas Mats Collection</h1>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Mats</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Mat Categories -->
+  <section class="mat-categories">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <button class="btn mat-btn yoga active" data-category="yoga">
+            <i class="fas fa-yoga"></i> Yoga Mats
+          </button>
+        </div>
+        <div class="col-auto">
+          <button class="btn mat-btn floor" data-category="floor">
+            <i class="fas fa-home"></i> Floor Mats
+          </button>
+        </div>
+        <div class="col-auto">
+          <button class="btn mat-btn bath" data-category="bath">
+            <i class="fas fa-bath"></i> Bath Mats
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products-section">
+    <div class="container">
+      <div class="row">
+        <!-- Filters Sidebar -->
+        <div class="col-lg-3">
+          <div class="filter-section">
+            <h4 class="filter-title">Filters</h4>
+            
+            <div class="filter-group">
+              <h5>Type</h5>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="yoga-filter" checked>
+                <label class="form-check-label" for="yoga-filter">Yoga</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="floor-filter">
+                <label class="form-check-label" for="floor-filter">Floor</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="bath-filter">
+                <label class="form-check-label" for="bath-filter">Bath</label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h5>Material</h5>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rubber" checked>
+                <label class="form-check-label" for="rubber">Rubber</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="cotton">
+                <label class="form-check-label" for="cotton">Cotton</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="pvc">
+                <label class="form-check-label" for="pvc">PVC</label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h5>Price Range</h5>
+              <div class="price-range">
+                <input type="number" class="form-control price-input" placeholder="Min" value="0">
+                <span>-</span>
+                <input type="number" class="form-control price-input" placeholder="Max" value="200">
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h5>Size</h5>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-secondary btn-sm">Small</button>
+                <button class="btn btn-outline-secondary btn-sm">Medium</button>
+                <button class="btn btn-outline-secondary btn-sm active">Large</button>
+                <button class="btn btn-outline-secondary btn-sm">Extra Large</button>
+              </div>
+            </div>
+            
+            <button class="btn btn-primary w-100 mt-3">Apply Filters</button>
+          </div>
+        </div>
+        
+        <!-- Products Grid -->
+        <div class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0">Yoga Mats</h3>
+            <div class="d-flex align-items-center">
+              <span class="me-2">Sort by:</span>
+              <select class="form-select form-select-sm" style="width: auto;">
+                <option>Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest</option>
+                <option>Best Rating</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="row" id="products-container">
+            <!-- Yoga Mats Products -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="yoga">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">Sale</span>
+                  <img src="src/yoga1.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Yoga Mats</div>
+                  <h3 class="product-title">Premium Non Slip Yoga Mat</h3>
+                  <div class="product-price">₹889.99 <span class="text-decoration-line-through text-muted ms-2">₹1019.99</span></div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(42)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="yoga">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8eW9nYSUyMG1hdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Eco Yoga Mat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Yoga Mats</div>
+                  <h3 class="product-title">Eco-Friendly Cork Yoga Mat</h3>
+                  <div class="product-price">₹699.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(28)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="yoga">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">New</span>
+                  <img src="src/yoga2.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Yoga Mats</div>
+                  <h3 class="product-title">Extra Thick Pilates Mat</h3>
+                  <div class="product-price">₹449.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1 text-muted">(56)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Additional Yoga Mats -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="yoga">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHlvZ2ElMjBtYXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Travel Yoga Mat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Yoga Mats</div>
+                  <h3 class="product-title">Lightweight Travel Yoga Mat</h3>
+                  <div class="product-price">₹599.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(38)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="yoga">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">Sale</span>
+                  <img src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHlvZ2ElMjBtYXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Alignment Yoga Mat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Yoga Mats</div>
+                  <h3 class="product-title">Alignment Marked Yoga Mat</h3>
+                  <div class="product-price">₹799.99 <span class="text-decoration-line-through text-muted ms-2">₹999.99</span></div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(31)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="yoga">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/yoga3.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Yoga Mats</div>
+                  <h3 class="product-title">Premium TPE Yoga Mat</h3>
+                  <div class="product-price">₹1299.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1 text-muted">(47)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Floor Mats Products -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="floor">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/mat3.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Floor Mats</div>
+                  <h3 class="product-title">Anti-Fatigue Kitchen Mat</h3>
+                  <div class="product-price">₹1500.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(35)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="floor">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">New</span>
+                  <img src="src/mat4.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Floor Mats</div>
+                  <h3 class="product-title">Decorative Area Rug Mat</h3>
+                  <div class="product-price">₹1079.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(23)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="floor">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/mat5.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Floor Mats</div>
+                  <h3 class="product-title">Doormat Entrance Mat</h3>
+                  <div class="product-price">₹1050.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1 text-muted">(89)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Additional Floor Mats -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="floor">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">Sale</span>
+                  <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZG9vciUyMG1hdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Welcome Doormat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Floor Mats</div>
+                  <h3 class="product-title">Welcome Coir Doormat</h3>
+                  <div class="product-price">₹499.99 <span class="text-decoration-line-through text-muted ms-2">₹699.99</span></div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(52)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="floor">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZG9vciUyMG1hdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Outdoor Doormat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Floor Mats</div>
+                  <h3 class="product-title">Outdoor Rubber Doormat</h3>
+                  <div class="product-price">₹899.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(41)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="floor">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">New</span>
+                  <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZG9vciUyMG1hdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Personalized Doormat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Floor Mats</div>
+                  <h3 class="product-title">Personalized Welcome Mat</h3>
+                  <div class="product-price">₹1299.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1 text-muted">(28)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Bath Mats Products -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="bath">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">Sale</span>
+                  <img src="src/mat6.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Bath Mats</div>
+                  <h3 class="product-title">Absorbent Cotton Bath Mat</h3>
+                  <div class="product-price">₹799.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(67)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="bath">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/mat7.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Bath Mats</div>
+                  <h3 class="product-title">Non-Slip Shower Mat</h3>
+                  <div class="product-price">₹1100.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(45)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="bath">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">New</span>
+                  <img src="src/mat8.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Bath Mats</div>
+                  <h3 class="product-title">Luxury Memory Foam Bath Mat</h3>
+                  <div class="product-price">₹599.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1 text-muted">(55)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Additional Bath Mats -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="bath">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmF0aCUyMG1hdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Chenille Bath Mat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Bath Mats</div>
+                  <h3 class="product-title">Soft Chenille Bath Mat Set</h3>
+                  <div class="product-price">₹1499.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(39)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="bath">
+              <div class="product-card">
+                <div class="product-img">
+                  <span class="product-badge">Sale</span>
+                  <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YmF0aCUyMG1hdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Bamboo Bath Mat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Bath Mats</div>
+                  <h3 class="product-title">Bamboo Wood Bath Mat</h3>
+                  <div class="product-price">₹1699.99 <span class="text-decoration-line-through text-muted ms-2">₹1999.99</span></div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(24)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="bath">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YmF0aCUyMG1hdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Quick Dry Bath Mat">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Bath Mats</div>
+                  <h3 class="product-title">Quick-Dry Microfiber Bath Mat</h3>
+                  <div class="product-price">₹899.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1 text-muted">(62)</span>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Pagination -->
+          <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">Previous</a>
+              </li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <h3>Subscribe to Our Newsletter</h3>
+      <p>Stay updated with our latest products, offers, and fashion tips.</p>
+      <form class="newsletter-form d-flex">
+        <input type="email" class="form-control newsletter-input" placeholder="Your email address">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>Rojas Enterprises</h5>
+          <p>Providing quality fashion products since 2025. Your style is our priority, elevated to perfection.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-md-2">
+          <h5>Shop</h5>
+          <ul class="footer-links">
+            <li><a href="shoes.html"><i class="fas fa-shoe-prints me-2"></i>Shoes</a></li>
+            <li><a href="clothes.html"><i class="fas fa-tshirt me-2"></i>Clothes</a></li>
+            <li><a href="mat.html"><i class="fas fa-gem me-2"></i>Mats</a></li>
+            <li><a href="Electrical.html"><i class="fas fa-plug me-2"></i>Electronics</a></li>
+            <li><a href="contact.html"><i class="fas fa-gem me-2"></i>contact</a></li>
+            <!--<li><a href="#"><i class="fas fa-fire me-2"></i>New Arrivals</a></li>
+            <li><a href="#"><i class="fas fa-tags me-2"></i>Sale</a></li>-->
+          </ul>
+        </div>
+        
+        <!--<div class="col-md-2">
+          <h5>Company</h5>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-info-circle me-2"></i>About Us</a></li>
+            <li><a href="#"><i class="fas fa-briefcase me-2"></i>Careers</a></li>
+            <li><a href="#"><i class="fas fa-blog me-2"></i>Blog</a></li>
+            <li><a href="#"><i class="fas fa-newspaper me-2"></i>Press</a></li>
+            <li><a href="#"><i class="fas fa-envelope me-2"></i>Contact</a></li>
+          </ul>
+        </div>-->
+        
+        <div class="col-md-4">
+          <h5>Contact Info</h5>
+          <ul class="footer-links">
+            <li><i class="fas fa-map-marker-alt me-2"></i>Karaikudi, India</li>
+            <li><i class="fas fa-phone me-2"></i>+91 7904563578</li>
+            <li><i class="fas fa-envelope me-2"></i>rojas@gmail.com</li>
+            <li><i class="fas fa-clock me-2"></i>Mon-Sat: 9AM - 9PM</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        &copy; 2025 Rojas Enterprises. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent-color);"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        document.querySelector('.navbar').style.padding = '10px 0';
+        document.querySelector('.navbar').style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+      } else {
+        document.querySelector('.navbar').style.padding = '15px 0';
+        document.querySelector('.navbar').style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+      }
+    });
+    
+    // Mat category filtering
+    document.querySelectorAll('.mat-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons
+        document.querySelectorAll('.mat-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Get the category filter
+        const category = this.getAttribute('data-category');
+        
+        // Update the heading
+        const heading = document.querySelector('.products-section h3');
+        if (category === 'yoga') {
+          heading.textContent = "Yoga Mats";
+        } else if (category === 'floor') {
+          heading.textContent = "Floor Mats";
+        } else {
+          heading.textContent = "Bath Mats";
+        }
+        
+        // Filter products
+        const products = document.querySelectorAll('.product-item');
+        products.forEach(product => {
+          if (product.getAttribute('data-category') === category) {
+            product.style.display = 'block';
+          } else {
+            product.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // Size selection
+    document.querySelectorAll('.btn-outline-secondary').forEach(button => {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.btn-outline-secondary').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        this.classList.add('active');
+      });
+    });
+    
+    // Add to cart functionality
+    document.querySelectorAll('.btn-add-to-cart').forEach(button => {
+      button.addEventListener('click', function() {
+        const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+        alert(`${productTitle} added to cart!`);
+        
+        // Update cart count
+        const cartBadge = document.querySelector('.navbar .badge');
+        let currentCount = parseInt(cartBadge.textContent);
+        cartBadge.textContent = currentCount + 1;
+      });
+    });
+    
+    // Wishlist functionality
+    document.querySelectorAll('.btn-wishlist').forEach(button => {
+      button.addEventListener('click', function() {
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('far')) {
+          icon.classList.remove('far');
+          icon.classList.add('fas');
+          this.style.color = 'var(--secondary-color)';
+          this.style.borderColor = 'var(--secondary-color)';
+        } else {
+          icon.classList.remove('fas');
+          icon.classList.add('far');
+          this.style.color = 'var(--light-text)';
+          this.style.borderColor = '#ddd';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

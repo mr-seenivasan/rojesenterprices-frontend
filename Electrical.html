@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics - Rojas Enterprises</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --accent-color: #f39c12;
+      --light-bg: #f8f9fa;
+      --dark-text: #2c3e50;
+      --light-text: #7f8c8d;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--dark-text);
+      line-height: 1.6;
+    }
+    
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px 0;
+      transition: all 0.3s ease;
+    }
+    
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary-color) !important;
+    }
+    
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      color: var(--dark-text) !important;
+      margin: 0 10px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .navbar-nav .nav-link:hover {
+      color: var(--secondary-color) !important;
+    }
+    
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--secondary-color);
+      transition: width 0.3s ease;
+    }
+    
+    .navbar-nav .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .navbar-nav .nav-link.active {
+      color: var(--secondary-color) !important;
+    }
+    
+    .navbar-nav .nav-link.active::after {
+      width: 100%;
+    }
+    
+    /* Page Header */
+    .page-header {
+      background-image: linear-gradient(rgba(44, 62, 80, 0.7), rgba(52, 152, 219, 0.7)), url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZWxlY3Ryb25pY3N8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=1920&q=80');
+      color: white;
+      padding: 120px 0 70px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .page-header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .breadcrumb {
+      background: transparent;
+      justify-content: center;
+    }
+    
+    .breadcrumb-item a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+    }
+    
+    .breadcrumb-item.active {
+      color: white;
+    }
+    
+    /* Category Tabs */
+    .category-tabs {
+      padding: 30px 0;
+      background-color: var(--light-bg);
+    }
+    
+    .category-btn {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-weight: 600;
+      color: var(--dark-text);
+      transition: all 0.3s ease;
+      margin: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .category-btn i {
+      margin-right: 8px;
+      font-size: 1.2rem;
+    }
+    
+    .category-btn:hover, .category-btn.active {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .category-btn.sensors.active {
+      background-color: #3498db;
+      border-color: #3498db;
+    }
+    
+    .category-btn.resistors.active {
+      background-color: #9b59b6;
+      border-color: #9b59b6;
+    }
+    
+    .category-btn.components.active {
+      background-color: #f39c12;
+      border-color: #f39c12;
+    }
+    
+    /* Products Section */
+    .products-section {
+      padding: 80px 0;
+      background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+    
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 70px;
+      height: 3px;
+      background-color: var(--secondary-color);
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    /* Filter Section */
+    .filter-section {
+      background-color: var(--light-bg);
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .filter-title {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+    
+    .filter-group {
+      margin-bottom: 25px;
+    }
+    
+    .filter-group h5 {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      color: var(--dark-text);
+    }
+    
+    .form-check {
+      margin-bottom: 10px;
+    }
+    
+    .form-check-label {
+      color: var(--light-text);
+      cursor: pointer;
+    }
+    
+    .price-range {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .price-input {
+      width: 100px;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    /* Product Cards */
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+      height: 100%;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 10;
+    }
+    
+    .product-img {
+      height: 250px;
+      background-color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .product-img img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .product-img img {
+      transform: scale(1.1);
+    }
+    
+    .product-content {
+      padding: 20px;
+    }
+    
+    .product-category {
+      color: var(--light-text);
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+    
+    .product-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+    
+    .product-specs {
+      font-size: 0.85rem;
+      color: var(--light-text);
+      margin-bottom: 10px;
+      height: 40px;
+      overflow: hidden;
+    }
+    
+    .product-price {
+      font-weight: 700;
+      color: var(--secondary-color);
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    
+    .product-rating {
+      color: var(--accent-color);
+      margin-bottom: 15px;
+    }
+    
+    .product-actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn-add-to-cart {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: 600;
+      flex: 1;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-add-to-cart:hover {
+      background-color: var(--secondary-color);
+    }
+    
+    .btn-wishlist {
+      background-color: transparent;
+      border: 1px solid #ddd;
+      color: var(--light-text);
+      width: 45px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-wishlist:hover {
+      border-color: var(--secondary-color);
+      color: var(--secondary-color);
+    }
+    
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                  url('https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c2hvZXN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .newsletter h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    
+    .newsletter p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    
+    .newsletter-form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .newsletter-input {
+      padding: 15px 20px;
+      border-radius: 30px 0 0 30px;
+      border: none;
+      width: 70%;
+    }
+    
+    .newsletter-btn {
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 0 30px 30px 0;
+      font-weight: 600;
+      width: 30%;
+      transition: all 0.3s ease;
+    }
+    
+    .newsletter-btn:hover {
+      background-color: #c0392b;
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 70px 0 20px;
+    }
+    
+    .footer h5 {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer h5::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 2px;
+      background-color: var(--secondary-color);
+      bottom: 0;
+      left: 0;
+    }
+   .footer {
+      background: var(--primary-color);
+      color: white;
+      padding: 80px 0 20px;
+      position: relative;
+    }
+    
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-secondary);
+    }
+    
+    .footer h5 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+      color: white;
+    }
+    
+    .footer h5::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 3px;
+      background: var(--accent-color);
+      bottom: 0;
+      left: 0;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #a0a0a0;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 10px;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 25px;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+    }
+    
+    .social-icons a:hover {
+      background: var(--accent-color);
+      transform: translateY(-5px) rotate(360deg);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 50px;
+      margin-top: 50px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #a0a0a0;
+      font-size: 1rem;
+    }
+    
+    /* Quick View Modal */
+    .quick-view-modal .modal-content {
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    
+    .quick-view-modal .modal-header {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .quick-view-modal .modal-body {
+      padding: 0 2rem 2rem;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      .hero-buttons .btn {
+        display: block;
+        width: 90%;
+        margin: 15px auto;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+      }
+      
+      .newsletter-input, .newsletter-btn {
+        width: 100%;
+        border-radius: 50px;
+        margin-bottom: 15px;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+      
+      .login-btn {
+        margin-top: 10px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-crown me-2"></i>Rojas Enterprises
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#navbarNav" aria-controls="navbarNav" 
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="shoes.html">Footwear</a></li>
+          <li class="nav-item"><a class="nav-link" href="clothes.html">Clothes</a></li>
+          <li class="nav-item"><a class="nav-link" href="mat.html">Mats</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Electrical.html">Electrical</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="badge bg-secondary">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Rojas Electronics Components</h1>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Electronics</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Category Tabs -->
+  <section class="category-tabs">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <button class="btn category-btn sensors active" data-category="sensors">
+            <i class="fas fa-thermometer-half"></i> Sensors
+          </button>
+        </div>
+        <div class="col-auto">
+          <button class="btn category-btn resistors" data-category="resistors">
+            <i class="fas fa-bolt"></i> Resistors
+          </button>
+        </div>
+        <div class="col-auto">
+          <button class="btn category-btn components" data-category="components">
+            <i class="fas fa-microchip"></i> Components
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products-section">
+    <div class="container">
+      <div class="row">
+        <!-- Filters Sidebar -->
+        <div class="col-lg-3">
+          <div class="filter-section">
+            <h4 class="filter-title">Filters</h4>
+            
+            <div class="filter-group">
+              <h5>Category</h5>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="sensors-filter" checked>
+                <label class="form-check-label" for="sensors-filter">Sensors</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="resistors-filter">
+                <label class="form-check-label" for="resistors-filter">Resistors</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="components-filter">
+                <label class="form-check-label" for="components-filter">Components</label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h5>Sensor Type</h5>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="temperature" checked>
+                <label class="form-check-label" for="temperature">Temperature</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="motion">
+                <label class="form-check-label" for="motion">Motion</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="pressure">
+                <label class="form-check-label" for="pressure">Pressure</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="humidity">
+                <label class="form-check-label" for="humidity">Humidity</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="light">
+                <label class="form-check-label" for="light">Light</label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h5>Resistor Type</h5>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="carbon-film">
+                <label class="form-check-label" for="carbon-film">Carbon Film</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="metal-film">
+                <label class="form-check-label" for="metal-film">Metal Film</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="wirewound">
+                <label class="form-check-label" for="wirewound">Wirewound</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="potentiometer">
+                <label class="form-check-label" for="potentiometer">Potentiometer</label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h5>Price Range (₹)</h5>
+              <div class="price-range">
+                <input type="number" class="form-control price-input" placeholder="Min" value="10">
+                <span>-</span>
+                <input type="number" class="form-control price-input" placeholder="Max" value="5000">
+              </div>
+            </div>
+            
+            <button class="btn btn-primary w-100 mt-3">Apply Filters</button>
+          </div>
+        </div>
+        
+        <!-- Products Grid -->
+        <div class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0">Electronic Sensors</h3>
+            <div class="d-flex align-items-center">
+              <span class="me-2">Sort by:</span>
+              <select class="form-select form-select-sm" style="width: auto;">
+                <option>Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest</option>
+                <option>Best Rating</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="row" id="products-container">
+            <!-- Sensor Products -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="sensors">
+              <div class="product-card">
+                <div class="product-img">
+                  <!--<span class="product-badge">Bestseller</span>-->
+                  <img src="src/Sensor6.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Temperature Sensor</div>
+                  <h3 class="product-title">LM35 Precision Temp Sensor</h3>
+                  <div class="product-specs">Range: -55°C to 150°C, Accuracy: ±0.5°C</div>
+                  <div class="product-price">₹199.99 <span class="text-decoration-line-through text-muted ms-2">₹299.99</span></div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(87)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Operating Voltage: 4V to 30V</li>
+                      <li>Output: 10mV/°C</li>
+                      <li>Package: TO-92</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="sensors">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/sensor7.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Motion Sensor</div>
+                  <h3 class="product-title">PIR HC-SR501 Motion Detector</h3>
+                  <div class="product-specs">Detection Range: 7m, Delay Time: 5s-300s</div>
+                  <div class="product-price">₹349.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(64)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Operating Voltage: 5V-20V DC</li>
+                      <li>Detection Angle: 120°</li>
+                      <li>Output: Digital (0/3.3V)</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="sensors">
+              <div class="product-card">
+                <div class="product-img">
+                  <!--<span class="product-badge">New</span>-->
+                  <img src="src/Sensor2.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Humidity Sensor</div>
+                  <h3 class="product-title">DHT22 Digital Humidity Sensor</h3>
+                  <div class="product-specs">Humidity: 0-100% RH, Temp: -40°C to 80°C</div>
+                  <div class="product-price">₹499.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1 text-muted">(92)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Operating Voltage: 3.3V-5V</li>
+                      <li>Humidity Accuracy: ±2% RH</li>
+                      <li>Interface: Digital</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="sensors">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Sensor 3.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Light Sensor</div>
+                  <h3 class="product-title">LDR Photoresistor Sensor Module</h3>
+                  <div class="product-specs">Resistance Range: 20KΩ (dark) to 1KΩ (light)</div>
+                  <div class="product-price">₹89.99 <span class="text-decoration-line-through text-muted ms-2">₹149.99</span></div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(78)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Peak Wavelength: 540nm</li>
+                      <li>Response Time: 20ms</li>
+                      <li>Operating Temp: -30°C to 70°C</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="sensors">
+              <div class="product-card">
+                <div class="product-img">
+                 <!----<span class="product-badge">Sale</span>-->
+                 <img src="src/Sensor4.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Pressure Sensor</div>
+                  <h3 class="product-title">BMP280 Barometric Pressure Sensor</h3>
+                  <div class="product-specs">Pressure: 300-1100 hPa, Altitude: -500m to 9000m</div>
+                  <div class="product-price">₹699.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(56)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Operating Voltage: 1.8V-3.6V</li>
+                      <li>Pressure Accuracy: ±1 hPa</li>
+                      <li>Interface: I2C/SPI</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="sensors">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Sensor5.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Gas Sensor</div>
+                  <h3 class="product-title">MQ-135 Air Quality Sensor</h3>
+                  <div class="product-specs">Detects: NH3, NOx, Alcohol, Benzene, CO2</div>
+                  <div class="product-price">₹449.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(41)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Operating Voltage: 5V</li>
+                      <li>Heater Voltage: 5V±0.1V</li>
+                      <li>Load Resistance: Adjustable</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Resistor Products -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="resistors">
+              <div class="product-card">
+                <div class="product-img">
+                  <!--<span class="product-badge">Bestseller</span>-->
+                  <img src="src/Resistor3.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Carbon Film Resistor</div>
+                  <h3 class="product-title">1/4W Carbon Film Resistor Pack</h3>
+                  <div class="product-specs">500 pieces, Values: 10Ω to 1MΩ, 5% Tolerance</div>
+                  <div class="product-price">₹299.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(124)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Power Rating: 0.25W</li>
+                      <li>Tolerance: ±5%</li>
+                      <li>Package: Through-hole</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="resistors">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Resistors1.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Metal Film Resistor</div>
+                  <h3 class="product-title">1% Tolerance Metal Film Resistors</h3>
+                  <div class="product-specs">200 pieces, Values: 1Ω to 1MΩ, 1% Tolerance</div>
+                  <div class="product-price">₹499.99 <span class="text-decoration-line-through text-muted ms-2">₹599.99</span></div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(89)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Power Rating: 0.25W</li>
+                      <li>Tolerance: ±1%</li>
+                      <li>Temperature Coefficient: ±100ppm/°C</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="resistors">
+              <div class="product-card">
+                <div class="product-img">
+                  <!--<span class="product-badge">New</span>-->
+                  <img src="src/Resistors2.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Potentiometer</div>
+                  <h3 class="product-title">10KΩ Linear Potentiometer</h3>
+                  <div class="product-specs">Rotary Type, Shaft Length: 15mm, Linear Taper</div>
+                  <div class="product-price">₹79.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(67)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Resistance: 10KΩ</li>
+                      <li>Tolerance: ±20%</li>
+                      <li>Power Rating: 0.1W</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="resistors">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Resistor4.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Wirewound Resistor</div>
+                  <h3 class="product-title">5W Ceramic Wirewound Resistor</h3>
+                  <div class="product-specs">Values: 0.1Ω to 1KΩ, 5% Tolerance, Axial Lead</div>
+                  <div class="product-price">₹49.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(53)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Power Rating: 5W</li>
+                      <li>Tolerance: ±5%</li>
+                      <li>Temperature Range: -55°C to 275°C</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="resistors">
+              <div class="product-card">
+                <div class="product-img">
+                  <!--<span class="product-badge">Sale</span>-->
+                  <img src="src/Resistor5.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Variable Resistor</div>
+                  <h3 class="product-title">3296W Multi-Turn Trimmer Pot</h3>
+                  <div class="product-specs">Multi-turn adjustment, 1KΩ to 1MΩ values available</div>
+                  <div class="product-price">₹129.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(45)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Adjustment Turns: 25</li>
+                      <li>Power Rating: 0.5W</li>
+                      <li>Operating Temp: -55°C to 125°C</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="resistors">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Resistor6.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">SMD Resistor</div>
+                  <h3 class="product-title">0805 SMD Resistor Assortment</h3>
+                  <div class="product-specs">1000 pieces, 60 values, 1% tolerance</div>
+                  <div class="product-price">₹399.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(78)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Package: 0805 (2.0mm x 1.25mm)</li>
+                      <li>Tolerance: ±1%</li>
+                      <li>Power Rating: 0.125W</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Component Products -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="components">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Components1.jpg" alt="">
+                  <!--<span class="product-badge">Bestseller</span>-->
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Development Board</div>
+                  <h3 class="product-title">Arduino Uno R3 Development Board</h3>
+                  <div class="product-specs">ATmega328P, 14 Digital I/O, 6 Analog Inputs</div>
+                  <div class="product-price">₹899.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1 text-muted">(156)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Microcontroller: ATmega328P</li>
+                      <li>Clock Speed: 16 MHz</li>
+                      <li>Flash Memory: 32 KB</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="components">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Components2.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Single Board Computer</div>
+                  <h3 class="product-title">Raspberry Pi 4 Model B 4GB</h3>
+                  <div class="product-specs">4GB RAM, Dual 4K Display, Gigabit Ethernet</div>
+                  <div class="product-price">₹249.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(89)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Processor: Broadcom BCM2711</li>
+                      <li>RAM: 4GB LPDDR4</li>
+                      <li>Connectivity: WiFi, Bluetooth 5.0</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="components">
+              <div class="product-card">
+                <div class="product-img">
+                  <!--<span class="product-badge">New</span>-->
+                  <img src="src/Components3.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Display Module</div>
+                  <h3 class="product-title">0.96" OLED Display Module</h3>
+                  <div class="product-specs">128x64 Resolution, I2C Interface, Blue Color</div>
+                  <div class="product-price">₹349.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(67)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Resolution: 128x64 pixels</li>
+                      <li>Interface: I2C</li>
+                      <li>Operating Voltage: 3.3V-5V</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="components">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Components4.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Relay Module</div>
+                  <h3 class="product-title">2 Channel 5V Relay Module</h3>
+                  <div class="product-specs">Optocoupler Isolation, LED Indicators</div>
+                  <div class="product-price">₹249.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(54)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Operating Voltage: 5V</li>
+                      <li>Relay Current: 10A</li>
+                      <li>Trigger Current: 15-20mA</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="components">
+              <div class="product-card">
+                <div class="product-img">
+                  <!--<span class="product-badge">Sale</span>-->
+                  <img src="src/Components5.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Stepper Motor</div>
+                  <h3 class="product-title">NEMA 17 Stepper Motor</h3>
+                  <div class="product-specs">1.8° Step Angle, 12V, 1.2A, 40N.cm Holding Torque</div>
+                  <div class="product-price">₹699.99 <span class="text-decoration-line-through text-muted ms-2">₹899.99</span></div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1 text-muted">(38)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Step Angle: 1.8°</li>
+                      <li>Rated Current: 1.2A/Phase</li>
+                      <li>Holding Torque: 40N.cm</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 product-item" data-category="components">
+              <div class="product-card">
+                <div class="product-img">
+                  <img src="src/Components6.jpg" alt="">
+                </div>
+                <div class="product-content">
+                  <div class="product-category">Microcontroller</div>
+                  <h3 class="product-title">ATmega328P-PU Microcontroller</h3>
+                  <div class="product-specs">8-bit AVR RISC, 32KB Flash, 1KB EEPROM</div>
+                  <div class="product-price">₹299.99</div>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1 text-muted">(62)</span>
+                  </div>
+                  <div class="tech-details">
+                    <h6>Technical Details:</h6>
+                    <ul>
+                      <li>Architecture: 8-bit AVR</li>
+                      <li>Flash Memory: 32KB</li>
+                      <li>Clock Speed: up to 20MHz</li>
+                    </ul>
+                  </div>
+                  <div class="product-actions">
+                    <button class="btn btn-add-to-cart">Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Add more products as needed -->
+            
+          </div>
+          
+          <!-- Pagination -->
+          <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">Previous</a>
+              </li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">4</a></li>
+              <li class="page-item"><a class="page-link" href="#">5</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <h3>Subscribe to Our Newsletter</h3>
+      <p>Stay updated with our latest products, offers, and fashion tips.</p>
+      <form class="newsletter-form d-flex">
+        <input type="email" class="form-control newsletter-input" placeholder="Your email address">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>Rojas Enterprises</h5>
+          <p>Providing quality fashion products since 2025. Your style is our priority.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-md-2">
+          <h5>Shop</h5>
+          <ul class="footer-links">
+            <li><a href="shoes.html"><i class="fas fa-shoe-prints me-2"></i>Shoes</a></li>
+            <li><a href="clothes.html"><i class="fas fa-tshirt me-2"></i>Clothes</a></li>
+            <li><a href="mat.html"><i class="fas fa-gem me-2"></i>Mats</a></li>
+            <li><a href="Electrical.html"><i class="fas fa-plug me-2"></i>Electronics</a></li>
+            <li><a href="contact.html"><i class="fas fa-gem me-2"></i>contact</a></li>
+            <!--<li><a href="#"><i class="fas fa-fire me-2"></i>New Arrivals</a></li>
+            <li><a href="#"><i class="fas fa-tags me-2"></i>Sale</a></li>-->
+          </ul>
+        </div>
+        
+        <!--<div class="col-md-2">
+          <h5>Company</h5>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>-->
+        
+        <div class="col-md-4">
+          <h5>Contact Info</h5>
+          <ul class="footer-links">
+            <li><i class="fas fa-map-marker-alt me-2"></i>karaikudi</li>
+            <li><i class="fas fa-phone me-2"></i>+91 7904563578</li>
+            <li><i class="fas fa-envelope me-2"></i> rojas@gmail.com</li>
+            <li><i class="fas fa-clock me-2"></i> Mon-Sat: 9AM - 9PM</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        &copy; 2025 Rojas Enterprises. All rights reserved.
+      </div>
+    </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        document.querySelector('.navbar').style.padding = '10px 0';
+        document.querySelector('.navbar').style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+      } else {
+        document.querySelector('.navbar').style.padding = '15px 0';
+        document.querySelector('.navbar').style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+      }
+    });
+    
+    // Category filtering
+    document.querySelectorAll('.category-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons
+        document.querySelectorAll('.category-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Get the category filter
+        const category = this.getAttribute('data-category');
+        
+        // Update the heading
+        const heading = document.querySelector('.products-section h3');
+        if (category === 'sensors') {
+          heading.textContent = "Electronic Sensors";
+        } else if (category === 'resistors') {
+          heading.textContent = "Electronic Resistors";
+        } else {
+          heading.textContent = "Electronic Components";
+        }
+        
+        // Filter products
+        const products = document.querySelectorAll('.product-item');
+        products.forEach(product => {
+          if (product.getAttribute('data-category') === category) {
+            product.style.display = 'block';
+          } else {
+            product.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // Size selection
+    document.querySelectorAll('.btn-outline-secondary').forEach(button => {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.btn-outline-secondary').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        this.classList.add('active');
+      });
+    });
+    
+    // Add to cart functionality
+    document.querySelectorAll('.btn-add-to-cart').forEach(button => {
+      button.addEventListener('click', function() {
+        const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+        alert(`${productTitle} added to cart!`);
+        
+        // Update cart count
+        const cartBadge = document.querySelector('.navbar .badge');
+        let currentCount = parseInt(cartBadge.textContent) || 0;
+        cartBadge.textContent = currentCount + 1;
+      });
+    });
+    
+    // Wishlist functionality
+    document.querySelectorAll('.btn-wishlist').forEach(button => {
+      button.addEventListener('click', function() {
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('far')) {
+          icon.classList.remove('far');
+          icon.classList.add('fas');
+          this.style.color = 'var(--secondary-color)';
+          this.style.borderColor = 'var(--secondary-color)';
+        } else {
+          icon.classList.remove('fas');
+          icon.classList.add('far');
+          this.style.color = 'var(--light-text)';
+          this.style.borderColor = '#ddd';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
